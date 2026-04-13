@@ -2,4 +2,9 @@
 
 Classes:
     QuoteModel
+    IngestorInterface
+    TxtIngestor
+    CSVIngestor
+    PDFIngestor
+    DocxIngestor
 """
