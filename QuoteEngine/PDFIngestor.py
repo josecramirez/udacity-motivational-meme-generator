@@ -1,7 +1,6 @@
-import os
-import random
 import subprocess
 from typing import List
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from .QuoteModel import QuoteModel
 from .IngestorInterface import IngestorInterface
 
@@ -28,16 +27,19 @@ class PDFIngestor(IngestorInterface):
             raise OSError('file cannot be ingested')
 
         quotes = []
-        tmp = f'./tmp/{random.randint(0, 1000000000)}.txt'
-        subprocess.run(['pdftotext', path, tmp], stdout=subprocess.PIPE)
-        
-        with open(tmp, 'r') as infile:
-            for line in infile.readlines():
-                line = line.strip('\n\r').strip()
-                if len(line) > 0:
-                    line = [text.strip() for text in line.split('-')]
-                    new_quote = QuoteModel(line[0], line[1])
-                    quotes.append(new_quote)
+        with (
+            TemporaryDirectory(dir='./') as d,
+            NamedTemporaryFile(suffix='.txt', dir=d) as f
+        ):
+            tmp = f.name
+            subprocess.run(['pdftotext', '-layout', path, tmp])
+            
+            with open(tmp, 'r') as infile:
+                for line in infile.readlines():
+                    line = line.strip('\n\r').strip()
+                    if len(line) > 0:
+                        line = [text.strip() for text in line.split('-')]
+                        new_quote = QuoteModel(line[0], line[1])
+                        quotes.append(new_quote)
 
-        os.remove(tmp)
         return quotes
