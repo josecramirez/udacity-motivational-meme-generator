@@ -24,7 +24,7 @@ class PDFIngestor(IngestorInterface):
         """
 
         if not cls.can_ingest(path):
-            raise OSError('file cannot be ingested')
+            raise ValueError('File cannot be ingested')
 
         quotes = []
         with (
@@ -32,13 +32,19 @@ class PDFIngestor(IngestorInterface):
             NamedTemporaryFile(suffix='.txt', dir=d) as f
         ):
             tmp = f.name
-            subprocess.run(['pdftotext', '-layout', path, tmp])
+
+            try:
+                subprocess.run(['pdftotext', '-layout', path, tmp], check=True)
+            except FileNotFoundError as e:
+                raise OSError('Unable to run the pdftotext command.') from e
+            except subprocess.CalledProcessError as e:
+                raise ValueError('Couldn\'t parse the PDF file.') from e
             
             with open(tmp, 'r') as infile:
                 for line in infile.readlines():
                     line = line.strip('\n\r').strip()
                     if len(line) > 0:
-                        line = [text.strip() for text in line.split('-')]
+                        line = [text.strip() for text in line.rsplit('-', 1)]
                         new_quote = QuoteModel(line[0], line[1])
                         quotes.append(new_quote)
 

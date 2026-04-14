@@ -23,14 +23,17 @@ class DocxIngestor(IngestorInterface):
         """
 
         if not cls.can_ingest(path):
-            raise OSError('file cannot be ingested')
+            raise ValueError('File cannot be ingested')
 
         quotes = []
         doc = Document(path)
 
         for paragraph in doc.paragraphs:
-            line = [text.strip() for text in paragraph.text.split('-')]
-            new_quote = QuoteModel(line[0], line[1])
-            quotes.append(new_quote)
+            line = paragraph.text.strip()
+            if line:   
+                line = [text.strip() for text in line.rsplit('-', 1)]
+                if len(line) == 2:
+                    new_quote = QuoteModel(line[0], line[1])
+                    quotes.append(new_quote)
 
         return quotes

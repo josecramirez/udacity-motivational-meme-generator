@@ -23,7 +23,7 @@ class CSVIngestor(IngestorInterface):
         """
 
         if not cls.can_ingest(path):
-            raise OSError('file cannot be ingested')
+            raise ValueError('File cannot be ingested')
 
         quotes = []
         csv_data = read_csv(path)
