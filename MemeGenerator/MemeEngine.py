@@ -21,7 +21,7 @@ class MemeEngine:
         output_img = f'{self.output_path}/{random.randint(0, 1000000000)}.jpg'
 
         try:
-            font = ImageFont.load_default(30)
+            font = ImageFont.load_default(20)
             img = Image.open(img_path)
             ratio = width / float(img.width)
             height = int(ratio * float(img.height))
