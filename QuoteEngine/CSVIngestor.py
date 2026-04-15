@@ -1,3 +1,10 @@
+"""Provide an ingestor for the `.csv` files to produce a collection of quotes.
+
+The CSVIngestor is a subclass of the `IngestorInterface` class. The methods it
+implements, `can_ingest` and `parse`, are used to determine if a file from a
+provided path can be extracted and then parsed to produce a collection of
+quotes.
+"""
 from pandas import read_csv
 from typing import List
 from .QuoteModel import QuoteModel
@@ -16,12 +23,11 @@ class CSVIngestor(IngestorInterface):
 
     @classmethod
     def parse(cls, path: str) -> List[QuoteModel]:
-        """Returns a collection of `QuoteModel` objects from a .csv file.
+        """Return a collection of `QuoteModel` objects from a .csv file.
 
         :param path: the path to the file represented as a string
         :return: a collection of `QuoteModel` objects
         """
-
         if not cls.can_ingest(path):
             raise ValueError('File cannot be ingested')
 

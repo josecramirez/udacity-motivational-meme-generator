@@ -1,3 +1,10 @@
+"""Provide an ingestor for the `.docx` files to produce a collection of quotes.
+
+The DocxIngestor is a subclass of the `IngestorInterface` class. The methods it
+implements, `can_ingest` and `parse`, are used to determine if a file from a
+provided path can be extracted and then parsed to produce a collection of
+quotes.
+"""
 from typing import List
 from docx import Document
 from .QuoteModel import QuoteModel
@@ -16,12 +23,11 @@ class DocxIngestor(IngestorInterface):
 
     @classmethod
     def parse(cls, path: str) -> List[QuoteModel]:
-        """Returns a collection of `QuoteModel` objects from a .docx file.
+        """Return a collection of `QuoteModel` objects from a .docx file.
 
         :param path: the path to the file represented as a string
         :return: a collection of `QuoteModel` objects
         """
-
         if not cls.can_ingest(path):
             raise ValueError('File cannot be ingested')
 

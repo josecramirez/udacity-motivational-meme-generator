@@ -1,3 +1,16 @@
+"""Create a flask app to provide a web interface.
+
+The `setup` function prepares by loading the preset collection of images and
+quotes.
+
+The `meme_rand` function generates a random motivational meme using the preset
+collections and displays the image on the homepage.
+
+The `meme_form` function will provide a form, when implementing a GET method,
+to generate a motivational meme using a user defined set of values for the
+path, quote-body and author when implementing the POST method. This is then
+displayed on the `^/create` endpoint.
+"""
 import random
 import os
 import requests

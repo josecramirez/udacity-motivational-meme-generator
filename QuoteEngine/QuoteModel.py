@@ -1,5 +1,12 @@
+"""Provide an object representation of a quote.
+
+The `QuoteModel` classes represents a quote as two parts: the text of the quote
+and the author.
+"""
+
+
 class QuoteModel:
-    """A representation of a Quote.
+    """A class used to represent a quote.
     
     Contains a `body` attribute that is the text of the quote as well as an
     `author` attribute, which is the name of the author for the quote.
@@ -15,5 +22,5 @@ class QuoteModel:
         self.author = author
 
     def __repr__(self):
-        """A human readable representation of the `QuoteModel`."""
+        """Return a human readable representation of the `QuoteModel`."""
         return f'<{self.body} - {self.author}>'

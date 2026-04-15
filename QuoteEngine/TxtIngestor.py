@@ -1,3 +1,10 @@
+"""Provide an ingestor for the `.txt` files to produce a collection of quotes.
+
+The TxtIngestor is a subclass of the `IngestorInterface` class. The methods it
+implements, `can_ingest` and `parse`, are used to determine if a file from a
+provided path can be extracted and then parsed to produce a collection of
+quotes.
+"""
 from typing import List
 from .QuoteModel import QuoteModel
 from .IngestorInterface import IngestorInterface
@@ -15,12 +22,11 @@ class TxtIngestor(IngestorInterface):
 
     @classmethod
     def parse(cls, path: str) -> List[QuoteModel]:
-        """Returns a collection of `QuoteModel` objects from a .txt file.
+        """Return a collection of `QuoteModel` objects from a .txt file.
 
         :param path: the path to the file represented as a string
         :return: a collection of `QuoteModel` objects
         """
-
         if not cls.can_ingest(path):
             raise ValueError('File cannot be ingested')
 

@@ -1,3 +1,11 @@
+"""Create a command line interface for the motivational meme app.
+
+The cli can take the following three parameters:
+- path - path to an image file
+- body - the text of the quote
+- author - the author of the quote
+If none are provided, then one is generated using preset collection of values.
+"""
 import os
 import random
 import argparse
@@ -6,7 +14,7 @@ from MemeGenerator import MemeEngine
 
 
 def generate_meme(path=None, body=None, author=None):
-    """ Generate a meme given an path and a quote """
+    """Generate a meme given an path and a quote."""
     img = None
     quote = None
 
@@ -42,10 +50,6 @@ def generate_meme(path=None, body=None, author=None):
 
 
 if __name__ == "__main__":
-    # @TODO Use ArgumentParser to parse the following CLI arguments
-    # path - path to an image file
-    # body - quote body to add to the image
-    # author - quote author to add to the image
     parser = argparse.ArgumentParser(
         description='Generate a meme using a provided image, quote and author.'
     )

@@ -1,8 +1,21 @@
+"""Provide a class to generate motivational memes.
+
+The `MemeEngine` class takes four parameters to generate a motivational
+meme image: a path, a quote, an author and an image width. It then implements
+the `pdftotext` cli to perform the necessary image modifications.
+"""
 import random
 from PIL import Image, ImageDraw, ImageFont
 
 class MemeEngine:
+    """A class used to generate motivational memes.
+    
+    The `make_a_meme` takes a path, quote, author and width to generate a
+    motivational meme image.
+    """
+
     def __init__(self, output_path: str):
+        """Create a new `MemeEngine`."""
         self.output_path = output_path
 
     def make_meme(
@@ -17,7 +30,6 @@ class MemeEngine:
         :param width: desired width of the image
         :return: a string file path of the generated meme image
         """
-
         output_img = f'{self.output_path}/{random.randint(0, 1000000000)}.jpg'
 
         try:
