@@ -1,13 +1,15 @@
-"""Create object representations of a quote.
+"""Provides ways to parse different file types and represent them as a quote.
 
 Classes:
+    QuoteModel
+    Ingestor
     TxtIngestor
     CSVIngestor
     PDFIngestor
     DocxIngestor
-    Ingestor
 """
 
+from .QuoteModel import QuoteModel
 from .Ingestor import Ingestor
 from .TxtIngestor import TxtIngestor
 from .CSVIngestor import CSVIngestor
