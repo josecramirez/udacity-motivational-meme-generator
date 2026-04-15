@@ -5,7 +5,7 @@ meme image: a path, a quote, an author and an image width. It then implements
 the `pdftotext` cli to perform the necessary image modifications.
 """
 import random
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageText
 
 class MemeEngine:
     """A class used to generate motivational memes.
@@ -38,10 +38,15 @@ class MemeEngine:
             ratio = width / float(img.width)
             height = int(ratio * float(img.height))
             img = img.resize((width, height), Image.NEAREST)
-
+            quote = f'{text} - {author}'
+            text_length = int(ImageText.Text(quote, font).get_length())
+            anchor_point = (
+                random.randint(10, width - text_length),
+                random.randint(10, height - 100)
+            )
             draw = ImageDraw.Draw(img)
             draw.text(
-                (10,10), text=f'{text} - {author}',
+                anchor_point, text=quote,
                 font=font, fill='white'
             )
             img.save(output_img)
