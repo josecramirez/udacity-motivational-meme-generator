@@ -34,3 +34,4 @@ class Ingestor:
         for ingestor in cls.ingestors:
             if ingestor.can_ingest(path):
                 return ingestor.parse(path)
+        raise ValueError('File cannot be ingested.')
